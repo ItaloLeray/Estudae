@@ -17,8 +17,8 @@ Loja virtual de papelaria e materiais escolares.
 Não é necessário servidor, banco de dados ou instalação de dependências.
 
 ## Funcionalidades
-- Cadastro de usuários com nome e e-mail.
-- Login demonstrativo com e-mail cadastrado e senha `teste123`.
+- Cadastro de usuários com nome, e-mail e senha.
+- Login com e-mail e senha definidos no cadastro.
 - Área administrativa para cadastrar e remover produtos.
 - Exibição dos produtos cadastrados na página inicial.
 - Página de detalhe para cada produto.
