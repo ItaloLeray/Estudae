@@ -45,6 +45,18 @@ if (formularioLogin) {
         const email = document.querySelector("#login-email").value.trim().toLowerCase();
         const senha = document.querySelector("#login-senha").value;
         const mensagem = document.querySelector("#mensagem-login");
+        if (email === "admin@adm" && senha === "adm123") {
+            localStorage.setItem("usuarioLogado", JSON.stringify({
+                id: "admin",
+                nome: "Administrador",
+                email: "admin@adm",
+                tipo: "admin"
+            }));
+
+            window.location.href = "admin.html";
+            return;
+        }
+
         const usuarios = obterUsuarios();
 
         const usuarioEncontrado = usuarios.find(usuario =>
@@ -59,7 +71,8 @@ if (formularioLogin) {
         localStorage.setItem("usuarioLogado", JSON.stringify({
             id: usuarioEncontrado.id,
             nome: usuarioEncontrado.nome,
-            email: usuarioEncontrado.email
+            email: usuarioEncontrado.email,
+            tipo: "usuario"
         }));
 
         window.location.href = "../index.html";
