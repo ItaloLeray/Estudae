@@ -85,6 +85,26 @@
             </div>
         </section>
 
+        <section class="formulario-admin" id="area-edicao-usuario" hidden>
+            <h2>Editar usuário</h2>
+
+            <form id="form-usuario">
+                <input type="hidden" id="usuario-id">
+
+                <label for="usuario-nome">Nome</label>
+                <input type="text" id="usuario-nome" required>
+
+                <label for="usuario-email">E-mail</label>
+                <input type="email" id="usuario-email" required>
+
+                <label for="usuario-senha">Nova senha (opcional)</label>
+                <input type="password" id="usuario-senha" placeholder="Deixe vazio para manter a senha atual">
+
+                <button type="submit">Salvar alterações</button>
+                <button type="button" id="cancelar-edicao-usuario">Cancelar edição</button>
+            </form>
+        </section>
+
         <section class="tabela-admin">
             <h2>Usuários cadastrados</h2>
             <p id="mensagem-usuarios-vazia">Nenhum usuário cadastrado ainda.</p>
@@ -96,6 +116,7 @@
                             <th>ID</th>
                             <th>Nome</th>
                             <th>E-mail</th>
+                            <th>Ação</th>
                         </tr>
                     </thead>
                     <tbody id="lista-usuarios-admin"></tbody>
