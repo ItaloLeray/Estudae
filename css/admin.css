@@ -47,7 +47,8 @@ body {
 }
 
 #form-produto button,
-.botao-editar {
+.botao-editar,
+.botao-excluir {
     width: fit-content;
     padding: 9px 14px;
     border: 1px solid #777;
@@ -60,6 +61,16 @@ body {
 #form-produto button:hover,
 .botao-editar:hover {
     background: #d5d5d5;
+}
+
+.botao-excluir {
+    border-color: #b33a3a;
+    background: #f8dddd;
+    color: #8a2020;
+}
+
+.botao-excluir:hover {
+    background: #efc5c5;
 }
 
 #cancelar-edicao {
