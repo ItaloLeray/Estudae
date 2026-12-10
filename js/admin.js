@@ -8,6 +8,8 @@ const mensagemVazia = document.querySelector("#mensagem-vazia");
 const mensagemUsuariosVazia = document.querySelector("#mensagem-usuarios-vazia");
 const tabelaProdutos = document.querySelector("#tabela-produtos");
 const tabelaUsuarios = document.querySelector("#tabela-usuarios");
+const formularioUsuario = document.querySelector("#form-usuario");
+const areaEdicaoUsuario = document.querySelector("#area-edicao-usuario");
 
 function listarProdutosAdmin() {
     const produtos = obterProdutosAdm();
@@ -62,11 +64,27 @@ function listarUsuariosAdmin() {
             <td>${usuario.id}</td>
             <td></td>
             <td></td>
+            <td>
+                <button class="botao-editar" data-id="${usuario.id}">Editar</button>
+                <button class="botao-excluir" data-id="${usuario.id}">Excluir</button>
+            </td>
         `;
 
         linha.children[1].textContent = usuario.nome;
         linha.children[2].textContent = usuario.email;
         listaUsuariosAdmin.appendChild(linha);
+    });
+
+    listaUsuariosAdmin.querySelectorAll(".botao-editar").forEach(botao => {
+        botao.addEventListener("click", function () {
+            editarUsuario(Number(this.dataset.id));
+        });
+    });
+
+    listaUsuariosAdmin.querySelectorAll(".botao-excluir").forEach(botao => {
+        botao.addEventListener("click", function () {
+            excluirUsuario(Number(this.dataset.id));
+        });
     });
 }
 
@@ -99,12 +117,50 @@ function excluirProduto(id) {
     listarProdutosAdmin();
 }
 
+function editarUsuario(id) {
+    const usuario = obterUsuarios().find(item => item.id === id);
+
+    if (!usuario) return;
+
+    document.querySelector("#usuario-id").value = usuario.id;
+    document.querySelector("#usuario-nome").value = usuario.nome;
+    document.querySelector("#usuario-email").value = usuario.email;
+    document.querySelector("#usuario-senha").value = "";
+
+    areaEdicaoUsuario.hidden = false;
+    window.scrollTo(0, areaEdicaoUsuario.offsetTop);
+}
+
+function excluirUsuario(id) {
+    const usuarios = obterUsuarios().filter(usuario => usuario.id !== id);
+
+    salvarUsuarios(usuarios);
+
+    const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
+
+    if (usuarioLogado && usuarioLogado.id === id) {
+        localStorage.removeItem("usuarioLogado");
+    }
+
+    if (Number(document.querySelector("#usuario-id").value) === id) {
+        limparFormularioUsuario();
+    }
+
+    listarUsuariosAdmin();
+}
+
 function limparFormulario() {
     formularioProduto.reset();
     document.querySelector("#produto-id").value = "";
     tituloFormulario.textContent = "Cadastrar produto";
     botaoSalvar.textContent = "Cadastrar produto";
     botaoCancelar.hidden = true;
+}
+
+function limparFormularioUsuario() {
+    formularioUsuario.reset();
+    document.querySelector("#usuario-id").value = "";
+    areaEdicaoUsuario.hidden = true;
 }
 
 formularioProduto.addEventListener("submit", function (evento) {
@@ -148,7 +204,49 @@ formularioProduto.addEventListener("submit", function (evento) {
     alert(idAtual ? "Produto atualizado!" : "Produto cadastrado!");
 });
 
+formularioUsuario.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+
+    const id = Number(document.querySelector("#usuario-id").value);
+    const nome = document.querySelector("#usuario-nome").value.trim();
+    const email = document.querySelector("#usuario-email").value.trim().toLowerCase();
+    const senha = document.querySelector("#usuario-senha").value;
+    const usuarios = obterUsuarios();
+    const indice = usuarios.findIndex(usuario => usuario.id === id);
+
+    if (indice === -1) return;
+
+    const emailExiste = usuarios.some(usuario => usuario.email === email && usuario.id !== id);
+
+    if (emailExiste) {
+        alert("Este e-mail já está sendo usado por outro usuário.");
+        return;
+    }
+
+    usuarios[indice].nome = nome;
+    usuarios[indice].email = email;
+
+    if (senha) {
+        usuarios[indice].senha = senha;
+    }
+
+    salvarUsuarios(usuarios);
+
+    const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
+
+    if (usuarioLogado && usuarioLogado.id === id) {
+        usuarioLogado.nome = nome;
+        usuarioLogado.email = email;
+        localStorage.setItem("usuarioLogado", JSON.stringify(usuarioLogado));
+    }
+
+    limparFormularioUsuario();
+    listarUsuariosAdmin();
+    alert("Usuário atualizado!");
+});
+
 botaoCancelar.addEventListener("click", limparFormulario);
+document.querySelector("#cancelar-edicao-usuario").addEventListener("click", limparFormularioUsuario);
 
 listarProdutosAdmin();
 listarUsuariosAdmin();
