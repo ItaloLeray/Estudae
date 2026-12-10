@@ -11,7 +11,7 @@ html {
 }
 
 body {
-    background-color: #F7F9F6;
+    background-color: #f3f0f0;
     color: #263B2D;
 }
 
@@ -324,82 +324,4 @@ body {
     padding: 12px;
     object-fit: contain;
     background-color: #ffffff;
-}
-
-@media (max-width: 900px) {
-    .lista-produtos {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 650px) {
-    .cabecalho {
-        flex-wrap: wrap;
-        gap: 18px;
-        padding: 18px 5%;
-    }
-
-    .logo {
-        font-size: 22px;
-    }
-
-    .menu {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        gap: 22px;
-    }
-
-    .topo-icones {
-        gap: 15px;
-    }
-
-    .icone-carrinho span {
-        display: none;
-    }
-
-    .banner {
-        width: 92%;
-        margin: 20px auto;
-    }
-
-    .titulo-secao {
-        align-items: flex-start;
-        gap: 15px;
-    }
-
-    .titulo-secao h2 {
-        font-size: 22px;
-    }
-
-    .ver-todos {
-        font-size: 12px;
-    }
-
-    .rodape-conteudo {
-        grid-template-columns: 1fr 1fr;
-        gap: 30px;
-    }
-
-    .rodape-marca {
-        grid-column: 1 / -1;
-    }
-}
-
-@media (max-width: 420px) {
-    .lista-produtos {
-        grid-template-columns: 1fr;
-    }
-
-    .titulo-secao {
-        flex-direction: column;
-    }
-
-    .rodape-conteudo {
-        grid-template-columns: 1fr;
-    }
-
-    .rodape-marca {
-        grid-column: auto;
-    }
 }

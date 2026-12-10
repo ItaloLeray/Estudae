@@ -98,28 +98,3 @@
 .botao-adicionar:hover {
     background-color: #17482f;
 }
-
-@media (max-width: 700px) {
-    .pagina-produto {
-        width: 92%;
-        margin-top: 25px;
-    }
-
-    .detalhes-produto {
-        grid-template-columns: 1fr;
-        gap: 25px;
-        padding: 20px;
-    }
-
-    .detalhes-imagem {
-        min-height: 250px;
-    }
-
-    .detalhes-imagem img {
-        max-height: 280px;
-    }
-
-    .detalhes-informacoes h1 {
-        font-size: 26px;
-    }
-}
