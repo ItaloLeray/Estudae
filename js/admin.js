@@ -1,127 +1,106 @@
 const formularioProduto = document.querySelector("#form-produto");
-const listaProdutos = document.querySelector("#lista-produtos");
-const listaUsuarios = document.querySelector("#lista-usuarios");
+const listaProdutosAdmin = document.querySelector("#lista-produtos-admin");
+const tituloFormulario = document.querySelector("#titulo-formulario");
+const botaoSalvar = document.querySelector("#botao-salvar");
+const botaoCancelar = document.querySelector("#cancelar-edicao");
+const mensagemVazia = document.querySelector("#mensagem-vazia");
+const tabelaProdutos = document.querySelector("#tabela-produtos");
 
-function carregarProdutosAdmin() {
-    const produtos = obterProdutos();
-    listaProdutos.innerHTML = "";
+function listarProdutosAdmin() {
+    const produtos = obterProdutosAdm();
+    listaProdutosAdmin.innerHTML = "";
+
+    mensagemVazia.style.display = produtos.length === 0 ? "block" : "none";
+    tabelaProdutos.style.display = produtos.length === 0 ? "none" : "table";
 
     produtos.forEach(produto => {
         const linha = document.createElement("tr");
 
-        const nome = document.createElement("td");
-        nome.textContent = produto.nome;
+        linha.innerHTML = `
+            <td>${produto.id}</td>
+            <td></td>
+            <td></td>
+            <td>${formatarPreco(produto.preco)}</td>
+            <td><button class="botao-editar" data-id="${produto.id}">Editar</button></td>
+        `;
 
-        const categoria = document.createElement("td");
-        categoria.textContent = produto.categoria;
+        linha.children[1].textContent = produto.nome;
+        linha.children[2].textContent = produto.categoria;
+        listaProdutosAdmin.appendChild(linha);
+    });
 
-        const preco = document.createElement("td");
-        preco.textContent = formatarPreco(produto.preco);
-
-        const acao = document.createElement("td");
-        const botao = document.createElement("button");
-        botao.textContent = "Excluir";
+    document.querySelectorAll(".botao-editar").forEach(botao => {
         botao.addEventListener("click", function () {
-            excluirProduto(produto.id);
+            editarProduto(Number(this.dataset.id));
         });
-
-        acao.appendChild(botao);
-        linha.append(nome, categoria, preco, acao);
-        listaProdutos.appendChild(linha);
     });
 }
 
-function carregarUsuariosAdmin() {
-    const usuarios = obterUsuarios();
-    listaUsuarios.innerHTML = "";
+function editarProduto(id) {
+    const produto = obterProdutosAdm().find(item => item.id === id);
 
-    if (usuarios.length === 0) {
-        const linha = document.createElement("tr");
-        const celula = document.createElement("td");
-        celula.colSpan = 3;
-        celula.textContent = "Nenhum usuário cadastrado.";
-        linha.appendChild(celula);
-        listaUsuarios.appendChild(linha);
-        return;
-    }
+    if (!produto) return;
 
-    usuarios.forEach(usuario => {
-        const linha = document.createElement("tr");
+    document.querySelector("#produto-id").value = produto.id;
+    document.querySelector("#nome").value = produto.nome;
+    document.querySelector("#categoria").value = produto.categoria;
+    document.querySelector("#preco").value = produto.preco;
+    document.querySelector("#imagem").value = produto.imagem;
+    document.querySelector("#descricao").value = produto.descricao;
 
-        const nome = document.createElement("td");
-        nome.textContent = usuario.nome;
+    tituloFormulario.textContent = "Editar produto";
+    botaoSalvar.textContent = "Salvar alterações";
+    botaoCancelar.hidden = false;
 
-        const email = document.createElement("td");
-        email.textContent = usuario.email;
-
-        const acao = document.createElement("td");
-        const botao = document.createElement("button");
-        botao.textContent = "Excluir";
-        botao.addEventListener("click", function () {
-            excluirUsuario(usuario.id);
-        });
-
-        acao.appendChild(botao);
-        linha.append(nome, email, acao);
-        listaUsuarios.appendChild(linha);
-    });
+    window.scrollTo(0, 0);
 }
 
-function excluirProduto(id) {
-    const confirmar = confirm("Deseja realmente excluir este produto?");
-
-    if (!confirmar) {
-        return;
-    }
-
-    const produtos = obterProdutos().filter(produto => produto.id !== id);
-    salvarProdutos(produtos);
-    carregarProdutosAdmin();
-}
-
-function excluirUsuario(id) {
-    const confirmar = confirm("Deseja realmente excluir este usuário?");
-
-    if (!confirmar) {
-        return;
-    }
-
-    const usuarios = obterUsuarios().filter(usuario => usuario.id !== id);
-    salvarUsuarios(usuarios);
-    carregarUsuariosAdmin();
+function limparFormulario() {
+    formularioProduto.reset();
+    document.querySelector("#produto-id").value = "";
+    tituloFormulario.textContent = "Cadastrar produto";
+    botaoSalvar.textContent = "Cadastrar produto";
+    botaoCancelar.hidden = true;
 }
 
 formularioProduto.addEventListener("submit", function (evento) {
     evento.preventDefault();
 
-    const nome = document.querySelector("#nome-produto").value.trim();
-    const categoria = document.querySelector("#categoria-produto").value.trim();
-    const preco = Number(document.querySelector("#preco-produto").value);
-    const imagem = document.querySelector("#imagem-produto").value.trim();
-    const descricao = document.querySelector("#descricao-produto").value.trim();
+    const produtos = obterProdutosAdm();
+    const idAtual = document.querySelector("#produto-id").value;
+    const todosProdutos = obterTodosProdutos();
 
-    if (!nome || !categoria || !imagem || !descricao || preco <= 0) {
-        document.querySelector("#mensagem-produto").textContent = "Preencha todos os campos corretamente.";
+    const dadosProduto = {
+        id: idAtual ? Number(idAtual) : Math.max(4, ...todosProdutos.map(item => item.id)) + 1,
+        nome: document.querySelector("#nome").value.trim(),
+        categoria: document.querySelector("#categoria").value.trim(),
+        preco: Number(document.querySelector("#preco").value),
+        imagem: document.querySelector("#imagem").value.trim(),
+        descricao: document.querySelector("#descricao").value.trim()
+    };
+
+    if (!dadosProduto.nome || !dadosProduto.categoria || !dadosProduto.imagem || !dadosProduto.descricao || dadosProduto.preco <= 0) {
+        alert("Preencha todos os campos corretamente.");
         return;
     }
 
-    const produtos = obterProdutos();
-    const novoId = produtos.length ? Math.max(...produtos.map(produto => produto.id)) + 1 : 1;
+    if (idAtual) {
+        const indice = produtos.findIndex(item => item.id === Number(idAtual));
 
-    produtos.push({
-        id: novoId,
-        nome: nome,
-        categoria: categoria,
-        preco: preco,
-        imagem: imagem,
-        descricao: descricao
-    });
+        if (indice !== -1) {
+            produtos[indice] = dadosProduto;
+        }
+    } else {
+        produtos.push(dadosProduto);
+    }
 
-    salvarProdutos(produtos);
-    formularioProduto.reset();
-    document.querySelector("#mensagem-produto").textContent = "Produto cadastrado com sucesso!";
-    carregarProdutosAdmin();
+    salvarProdutosAdm(produtos);
+    limparFormulario();
+    listarProdutosAdmin();
+
+    alert(idAtual ? "Produto atualizado!" : "Produto cadastrado!");
 });
 
-carregarProdutosAdmin();
-carregarUsuariosAdmin();
+botaoCancelar.addEventListener("click", limparFormulario);
+
+listarProdutosAdmin();
