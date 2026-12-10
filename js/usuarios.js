@@ -7,13 +7,7 @@ if (formularioCadastro) {
         const nome = document.querySelector("#nome").value.trim();
         const email = document.querySelector("#email").value.trim().toLowerCase();
         const senha = document.querySelector("#senha").value;
-        const confirmarSenha = document.querySelector("#confirmar-senha").value;
         const mensagem = document.querySelector("#mensagem-cadastro");
-
-        if (senha !== confirmarSenha) {
-            mensagem.textContent = "As senhas não coincidem.";
-            return;
-        }
 
         const usuarios = obterUsuarios();
         const emailExiste = usuarios.some(usuario => usuario.email === email);
