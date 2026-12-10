@@ -45,16 +45,16 @@
 
         <div class="container">
 
-            <form>
+            <form id="login-form">
                 <h1>Estudaê</h1>
 
                 <div class="input-box">
-                    <input placeholder="Usuário" type="email">
+                    <input placeholder="Usuário" type="email" id="login-email" required>
                     <i class="bx bxs-user"></i>
                 </div>
 
                 <div class="input-box">
-                    <input placeholder="Senha" type="password">
+                    <input placeholder="Senha" type="password" id="login-senha" required>
                     <i class="bx bxs-lock-alt"></i>
                 </div>
 
@@ -76,6 +76,7 @@
                     </p>
                 </div>
             </form>
+            <p id="mensagem-login"></p>
 
         </div>
 
@@ -126,6 +127,8 @@
 
 </footer>
 
+    <script src="../js/storage.js"></script>
+    <script src="../js/usuarios.js"></script>
 </body>
 
 </html>
