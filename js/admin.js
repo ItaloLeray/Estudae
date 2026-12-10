@@ -144,11 +144,6 @@ if (!usuarioLogado || usuarioLogado.tipo !== "admin") {
 
     document.querySelector("#cancelar-edicao-usuario").addEventListener("click", limparFormulario);
 
-    document.querySelector("#sair-admin").addEventListener("click", function(evento) {
-        evento.preventDefault();
-        localStorage.removeItem("usuarioLogado");
-        window.location.href = "login.html";
-    });
 
     mostrarUsuarios();
 }
