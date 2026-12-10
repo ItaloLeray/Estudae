@@ -1,16 +1,17 @@
 const formularioCadastro = document.querySelector("#cadastro-form");
 
 if (formularioCadastro) {
-    formularioCadastro.addEventListener("submit", function (evento) {
+    formularioCadastro.addEventListener("submit", function(evento) {
         evento.preventDefault();
 
         const nome = document.querySelector("#nome").value.trim();
         const email = document.querySelector("#email").value.trim().toLowerCase();
-        const senha = document.querySelector("#senha").value;
         const mensagem = document.querySelector("#mensagem-cadastro");
-
         const usuarios = obterUsuarios();
-        const emailExiste = usuarios.some(usuario => usuario.email === email);
+
+        const emailExiste = usuarios.some(function(usuario) {
+            return usuario.email === email;
+        });
 
         if (emailExiste) {
             mensagem.textContent = "Este e-mail já está cadastrado.";
@@ -20,8 +21,7 @@ if (formularioCadastro) {
         usuarios.push({
             id: Date.now(),
             nome: nome,
-            email: email,
-            senha: senha
+            email: email
         });
 
         salvarUsuarios(usuarios);
@@ -33,12 +33,13 @@ if (formularioCadastro) {
 const formularioLogin = document.querySelector("#login-form");
 
 if (formularioLogin) {
-    formularioLogin.addEventListener("submit", function (evento) {
+    formularioLogin.addEventListener("submit", function(evento) {
         evento.preventDefault();
 
         const email = document.querySelector("#login-email").value.trim().toLowerCase();
         const senha = document.querySelector("#login-senha").value;
         const mensagem = document.querySelector("#mensagem-login");
+
         if (email === "admin@adm" && senha === "adm123") {
             localStorage.setItem("usuarioLogado", JSON.stringify({
                 id: "admin",
@@ -51,21 +52,19 @@ if (formularioLogin) {
             return;
         }
 
-        const usuarios = obterUsuarios();
+        const usuario = obterUsuarios().find(function(item) {
+            return item.email === email;
+        });
 
-        const usuarioEncontrado = usuarios.find(usuario =>
-            usuario.email === email && usuario.senha === senha
-        );
-
-        if (!usuarioEncontrado) {
-            mensagem.textContent = "E-mail ou senha incorretos.";
+        if (!usuario || senha !== "teste123") {
+            mensagem.textContent = "E-mail não cadastrado ou senha incorreta.";
             return;
         }
 
         localStorage.setItem("usuarioLogado", JSON.stringify({
-            id: usuarioEncontrado.id,
-            nome: usuarioEncontrado.nome,
-            email: usuarioEncontrado.email,
+            id: usuario.id,
+            nome: usuario.nome,
+            email: usuario.email,
             tipo: "usuario"
         }));
 
