@@ -74,7 +74,7 @@ function obterProdutos() {
         salvarProdutos(produtos);
     }
 
-    return produtos;
+    return produtos.filter(produto => produto.id >= 1 && produto.id <= 4);
 }
 
 function salvarProdutos(produtos) {
