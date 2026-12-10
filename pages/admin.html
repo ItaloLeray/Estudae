@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administração | Estudaê</title>
+    <title>ADM | Estudaê</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/admin.css">
 </head>
@@ -13,79 +13,59 @@
     <header class="cabecalho">
         <a href="../index.html" class="logo">Estudaê</a>
         <nav class="menu">
-            <a href="../index.html">Voltar à loja</a>
+            <a href="../index.html">Home</a>
+            <a href="carrinho.html">Carrinho</a>
         </nav>
     </header>
 
-    <main class="admin-container">
-        <h1>Painel administrativo</h1>
-        <p>Gerencie os usuários e os produtos da Estudaê.</p>
+    <main class="pagina-admin">
+        <h1>Área administrativa</h1>
+        <p>Cadastre e edite os produtos adicionados pela administração.</p>
 
-        <section class="admin-secao">
-            <h2>Cadastrar produto</h2>
-            <form id="form-produto" class="admin-form">
-                <div class="admin-campo">
-                    <label for="nome-produto">Nome do produto</label>
-                    <input type="text" id="nome-produto" required>
-                </div>
+        <section class="formulario-admin">
+            <h2 id="titulo-formulario">Cadastrar produto</h2>
 
-                <div class="admin-campo">
-                    <label for="categoria-produto">Categoria</label>
-                    <input type="text" id="categoria-produto" required>
-                </div>
+            <form id="form-produto">
+                <input type="hidden" id="produto-id">
 
-                <div class="admin-campo">
-                    <label for="preco-produto">Preço (R$)</label>
-                    <input type="number" id="preco-produto" min="0.01" step="0.01" required>
-                </div>
+                <label for="nome">Nome do produto</label>
+                <input type="text" id="nome" required>
 
-                <div class="admin-campo">
-                    <label for="imagem-produto">Caminho da imagem</label>
-                    <input type="text" id="imagem-produto" placeholder="imagens/produtos/produto.jpg" required>
-                </div>
+                <label for="categoria">Categoria</label>
+                <input type="text" id="categoria" required>
 
-                <div class="admin-campo admin-campo-completo">
-                    <label for="descricao-produto">Descrição</label>
-                    <textarea id="descricao-produto" rows="3" required></textarea>
-                </div>
+                <label for="preco">Preço</label>
+                <input type="number" id="preco" min="0.01" step="0.01" required>
 
-                <button type="submit">Cadastrar produto</button>
-                <p id="mensagem-produto"></p>
+                <label for="imagem">Caminho ou URL da imagem</label>
+                <input type="text" id="imagem" placeholder="../imagens/produtos/imagem.jpg" required>
+
+                <label for="descricao">Descrição</label>
+                <textarea id="descricao" rows="3" required></textarea>
+
+                <button type="submit" id="botao-salvar">Cadastrar produto</button>
+                <button type="button" id="cancelar-edicao" hidden>Cancelar edição</button>
             </form>
         </section>
 
-        <section class="admin-secao">
-            <h2>Produtos cadastrados</h2>
-            <div class="admin-tabela-wrapper">
-                <table>
+        <section class="tabela-admin">
+            <h2>Produtos cadastrados pela ADM</h2>
+            <p id="mensagem-vazia">Nenhum produto cadastrado pela ADM ainda.</p>
+
+            <div class="rolagem-tabela">
+                <table id="tabela-produtos">
                     <thead>
                         <tr>
-                            <th>Produto</th>
+                            <th>ID</th>
+                            <th>Nome</th>
                             <th>Categoria</th>
                             <th>Preço</th>
                             <th>Ação</th>
                         </tr>
                     </thead>
-                    <tbody id="lista-produtos"></tbody>
+                    <tbody id="lista-produtos-admin"></tbody>
                 </table>
             </div>
-        </section>
-
-        <section class="admin-secao">
-            <h2>Usuários cadastrados</h2>
-            <div class="admin-tabela-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Nome</th>
-                            <th>E-mail</th>
-                            <th>Ação</th>
-                        </tr>
-                    </thead>
-                    <tbody id="lista-usuarios"></tbody>
-                </table>
-            </div>
-            <p id="mensagem-usuarios"></p>
         </section>
     </main>
 
