@@ -1,10 +1,13 @@
 const formularioProduto = document.querySelector("#form-produto");
 const listaProdutosAdmin = document.querySelector("#lista-produtos-admin");
+const listaUsuariosAdmin = document.querySelector("#lista-usuarios-admin");
 const tituloFormulario = document.querySelector("#titulo-formulario");
 const botaoSalvar = document.querySelector("#botao-salvar");
 const botaoCancelar = document.querySelector("#cancelar-edicao");
 const mensagemVazia = document.querySelector("#mensagem-vazia");
+const mensagemUsuariosVazia = document.querySelector("#mensagem-usuarios-vazia");
 const tabelaProdutos = document.querySelector("#tabela-produtos");
+const tabelaUsuarios = document.querySelector("#tabela-usuarios");
 
 function listarProdutosAdmin() {
     const produtos = obterProdutosAdm();
@@ -36,6 +39,28 @@ function listarProdutosAdmin() {
     });
 }
 
+function listarUsuariosAdmin() {
+    const usuarios = obterUsuarios();
+    listaUsuariosAdmin.innerHTML = "";
+
+    mensagemUsuariosVazia.style.display = usuarios.length === 0 ? "block" : "none";
+    tabelaUsuarios.style.display = usuarios.length === 0 ? "none" : "table";
+
+    usuarios.forEach(usuario => {
+        const linha = document.createElement("tr");
+
+        linha.innerHTML = `
+            <td>${usuario.id}</td>
+            <td></td>
+            <td></td>
+        `;
+
+        linha.children[1].textContent = usuario.nome;
+        linha.children[2].textContent = usuario.email;
+        listaUsuariosAdmin.appendChild(linha);
+    });
+}
+
 function editarProduto(id) {
     const produto = obterProdutosAdm().find(item => item.id === id);
 
@@ -45,8 +70,6 @@ function editarProduto(id) {
     document.querySelector("#nome").value = produto.nome;
     document.querySelector("#categoria").value = produto.categoria;
     document.querySelector("#preco").value = produto.preco;
-    document.querySelector("#imagem").value = produto.imagem;
-    document.querySelector("#descricao").value = produto.descricao;
 
     tituloFormulario.textContent = "Editar produto";
     botaoSalvar.textContent = "Salvar alterações";
@@ -75,11 +98,11 @@ formularioProduto.addEventListener("submit", function (evento) {
         nome: document.querySelector("#nome").value.trim(),
         categoria: document.querySelector("#categoria").value.trim(),
         preco: Number(document.querySelector("#preco").value),
-        imagem: document.querySelector("#imagem").value.trim(),
-        descricao: document.querySelector("#descricao").value.trim()
+        imagem: "",
+        descricao: ""
     };
 
-    if (!dadosProduto.nome || !dadosProduto.categoria || !dadosProduto.imagem || !dadosProduto.descricao || dadosProduto.preco <= 0) {
+    if (!dadosProduto.nome || !dadosProduto.categoria || dadosProduto.preco <= 0) {
         alert("Preencha todos os campos corretamente.");
         return;
     }
@@ -88,7 +111,10 @@ formularioProduto.addEventListener("submit", function (evento) {
         const indice = produtos.findIndex(item => item.id === Number(idAtual));
 
         if (indice !== -1) {
-            produtos[indice] = dadosProduto;
+            produtos[indice] = {
+                ...produtos[indice],
+                ...dadosProduto
+            };
         }
     } else {
         produtos.push(dadosProduto);
@@ -104,3 +130,4 @@ formularioProduto.addEventListener("submit", function (evento) {
 botaoCancelar.addEventListener("click", limparFormulario);
 
 listarProdutosAdmin();
+listarUsuariosAdmin();
