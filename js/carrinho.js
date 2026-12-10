@@ -11,7 +11,8 @@ function exibirCarrinho() {
     if (carrinho.length === 0) {
         lista.textContent = "Seu carrinho está vazio.";
         totalElemento.textContent = formatarPreco(0);
-        resumo.style.display = "none";
+        document.querySelector("#quantidade-total").textContent = 0;
+        resumo.style.display = "block";
         return;
     }
 
