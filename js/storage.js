@@ -81,6 +81,18 @@ function salvarProdutos(produtos) {
     localStorage.setItem("produtos", JSON.stringify(produtos));
 }
 
+function obterProdutosAdm() {
+    return JSON.parse(localStorage.getItem("produtos-adm")) || [];
+}
+
+function salvarProdutosAdm(produtos) {
+    localStorage.setItem("produtos-adm", JSON.stringify(produtos));
+}
+
+function obterTodosProdutos() {
+    return obterProdutos().concat(obterProdutosAdm());
+}
+
 function obterUsuarios() {
     return JSON.parse(localStorage.getItem("usuarios")) || [];
 }
