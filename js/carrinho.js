@@ -42,8 +42,30 @@ function exibirCarrinho() {
         const preco = document.createElement("p");
         preco.textContent = formatarPreco(item.preco) + " cada";
 
-        const quantidade = document.createElement("p");
-        quantidade.textContent = "Quantidade: " + item.quantidade;
+        const quantidade = document.createElement("div");
+        quantidade.className = "controles-quantidade";
+
+        const diminuir = document.createElement("button");
+        diminuir.textContent = "-";
+        diminuir.type = "button";
+        diminuir.disabled = item.quantidade <= 1;
+        diminuir.addEventListener("click", function() {
+            alterarQuantidade(item.id, -1);
+        });
+
+        const numeroQuantidade = document.createElement("span");
+        numeroQuantidade.textContent = item.quantidade;
+
+        const aumentar = document.createElement("button");
+        aumentar.textContent = "+";
+        aumentar.type = "button";
+        aumentar.addEventListener("click", function() {
+            alterarQuantidade(item.id, 1);
+        });
+
+        quantidade.appendChild(diminuir);
+        quantidade.appendChild(numeroQuantidade);
+        quantidade.appendChild(aumentar);
 
         const final = document.createElement("div");
         final.className = "item-final";
@@ -71,6 +93,19 @@ function exibirCarrinho() {
 
     totalElemento.textContent = formatarPreco(total);
     document.querySelector("#quantidade-total").textContent = quantidadeTotal;
+}
+
+function alterarQuantidade(id, alteracao) {
+    const carrinho = obterCarrinho();
+
+    carrinho.forEach(function(item) {
+        if (item.id === id) {
+            item.quantidade += alteracao;
+        }
+    });
+
+    salvarCarrinho(carrinho);
+    exibirCarrinho();
 }
 
 function removerProduto(id) {
