@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produto | Estudaê</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/produto.css">
+</head>
+
+<body>
+    <header class="cabecalho">
+        <a href="../index.html" class="logo">Estudaê</a>
+        <nav class="menu">
+            <a href="../index.html">Home</a>
+            <a href="cadastro.html">Cadastro</a>
+            <a href="login.html">Login</a>
+        </nav>
+        <div class="topo-icones">
+            <a href="carrinho.html" class="icone-carrinho">Carrinho</a>
+        </div>
+    </header>
+
+    <main class="pagina-produto">
+        <a href="../index.html#produtos" class="voltar-home">Voltar aos produtos</a>
+        <section class="detalhes-produto">
+            <div class="detalhes-imagem">
+                <img id="produto-imagem" src="" alt="">
+            </div>
+            <div class="detalhes-informacoes">
+                <span class="categoria" id="produto-categoria"></span>
+                <h1 id="produto-nome"></h1>
+                <p class="descricao-produto" id="produto-descricao"></p>
+                <p class="preco" id="produto-preco"></p>
+                <div class="selecao-quantidade">
+                    <label for="quantidade">Quantidade</label>
+                    <input type="number" id="quantidade" min="1" value="1">
+                </div>
+                <button class="botao-adicionar" id="adicionar-carrinho">Adicionar ao carrinho</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/produto.js"></script>
+</body>
+
+</html>
