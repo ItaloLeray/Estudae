@@ -28,14 +28,6 @@ header {
   
 }
 
-.topo-icones {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  font-size: 20px;
-  color: #1f5c3f;
-}
-
 main{
   display: flex;
   justify-content: center;
