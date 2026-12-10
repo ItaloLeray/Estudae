@@ -179,20 +179,3 @@ form h1 {
 .register-link a:hover {
     text-decoration: underline;
 }
-
-/* RESPONSIVIDADE */
-
-@media (max-width: 480px) {
-    .cabecalho {
-        padding: 16px 20px;
-    }
-
-    .container {
-        width: 90%;
-        padding: 30px 22px;
-    }
-
-    form h1 {
-        font-size: 27px;
-    }
-}

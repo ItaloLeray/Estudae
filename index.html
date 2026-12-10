@@ -1,11 +1,210 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Estudaê | Papelaria</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-    
+
+    <header class="cabecalho">
+
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-book-open"></i>
+            Estudaê
+        </a>
+
+        <nav class="menu">
+            <a href="index.html">Home</a>
+            <a href="pages/cadastro.html">Cadastro</a>
+            <a href="pages/login.html">Login</a>
+        </nav>
+
+        <div class="topo-icones">
+
+            <a href="pages/login.html" class="icone-conta" title="Minha conta">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+            <a href="pages/carrinho.html" class="icone-carrinho" title="Carrinho">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Carrinho</span>
+            </a>
+
+        </div>
+
+    </header>
+
+    <section class="banner">
+        <a href="#produtos">
+            <img src="imagens/banners/banner1.png" alt="Estudaê - Ideias que começam no papel">
+        </a>
+    </section>
+
+    <main>
+
+        <section class="apresentacao">
+            <h2>Bem-vindo à Estudaê!</h2>
+
+            <p>
+                Tudo para deixar seus estudos mais organizados,
+                criativos e divertidos.
+            </p>
+        </section>
+
+        <section class="secao-produtos" id="produtos">
+
+            <div class="titulo-secao">
+                <div>
+                    <span class="subtitulo">NOSSA SELEÇÃO</span>
+                    <h2>Produtos em destaque</h2>
+                </div>
+
+                <a href="pages/produto.html" class="ver-todos">
+                    Ver todos
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="lista-produtos">
+
+                <article class="produto">
+
+                    <div class="produto-imagem">
+                        <img src="imagens/produtos/caderno.JPG" alt="caderno">
+                    </div>
+
+                    <div class="produto-informacoes">
+                        <span class="categoria">Cadernos</span>
+                        <h3>Caderno Universitário</h3>
+                        <p class="preco">R$ 24,90</p>
+
+                        <a href="pages/produto.html" class="botao-produto">
+                            Ver produto
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="produto">
+
+                    <div class="produto-imagem imagem-amarela">
+                        <i class="fa-solid fa-highlighter"></i>
+                    </div>
+
+                    <div class="produto-informacoes">
+                        <span class="categoria">Escrita</span>
+                        <h3>Marca-texto Pastel</h3>
+                        <p class="preco">R$ 12,90</p>
+
+                        <a href="pages/produto.html" class="botao-produto">
+                            Ver produto
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="produto">
+
+                    <div class="produto-imagem imagem-rosa">
+                        <i class="fa-solid fa-pen"></i>
+                    </div>
+
+                    <div class="produto-informacoes">
+                        <span class="categoria">Escrita</span>
+                        <h3>Kit de Canetas</h3>
+                        <p class="preco">R$ 19,90</p>
+
+                        <a href="pages/produto.html" class="botao-produto">
+                            Ver produto
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="produto">
+
+                    <div class="produto-imagem imagem-azul">
+                        <i class="fa-solid fa-ruler"></i>
+                    </div>
+
+                    <div class="produto-informacoes">
+                        <span class="categoria">Acessórios</span>
+                        <h3>Kit de Papelaria</h3>
+                        <p class="preco">R$ 34,90</p>
+
+                        <a href="pages/produto.html" class="botao-produto">
+                            Ver produto
+                        </a>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+
+        <div class="rodape-conteudo">
+
+            <div class="rodape-marca">
+
+                <a href="index.html" class="logo-rodape">
+                    <i class="fa-solid fa-book-open"></i>
+                    Estudaê
+                </a>
+
+                <p>
+                    Sua papelaria online, feita para
+                    acompanhar suas ideias e seus estudos.
+                </p>
+
+            </div>
+
+            <div class="rodape-links">
+
+                <h3>Navegação</h3>
+
+                <a href="index.html">Home</a>
+                <a href="pages/cadastro.html">Cadastro</a>
+                <a href="pages/login.html">Login</a>
+                <a href="pages/carrinho.html">Carrinho</a>
+
+            </div>
+
+            <div class="rodape-contato">
+
+                <h3>Contato</h3>
+
+                <p>
+                    <i class="fa-regular fa-envelope"></i>
+                    contato@estudae.com
+                </p>
+
+                <p>
+                    <i class="fa-brands fa-instagram"></i>
+                    @estudae
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="rodape-final">
+            <p>© 2026 Estudaê. Todos os direitos reservados.</p>
+        </div>
+
+    </footer>
+
 </body>
+
 </html>

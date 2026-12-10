@@ -1,22 +1,45 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/cadastro.css">
 </head>
+
 <body>
+
     <header class="cabecalho">
-         <div class="logo">
-      <i class="fa-solid fa-book-open"></i> Estudaê
-    </div>
-    <div class="topo-icones">
-      <i class="fa-regular fa-user"></i>
-      <i class="fa-solid fa-cart-shopping"></i>
-    </div>
+
+        <a href="../index.html" class="logo">
+            <i class="fa-solid fa-book-open"></i>
+            Estudaê
+        </a>
+
+        <nav class="menu">
+            <a href="../index.html">Home</a>
+            <a href="cadastro.html">Cadastro</a>
+            <a href="login.html">Login</a>
+        </nav>
+
+        <div class="topo-icones">
+
+            <a href="login.html" class="icone-conta" title="Minha conta">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+            <a href="carrinho.html" class="icone-carrinho" title="Carrinho">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Carrinho</span>
+            </a>
+
+        </div>
+
     </header>
+
 
     <main>
         <section class="card">
@@ -28,7 +51,7 @@
                     <i class="fa-regular fa-user"></i>
                     <input type="text" placeholder="Nome completo" required>
                 </div>
-                 <div class="campo">
+                <div class="campo">
                     <i class="fa-regular fa-envelope"></i>
                     <input type="email" placeholder="E-mail" required>
                 </div>
@@ -36,18 +59,62 @@
                     <i class="fa-solid fa-lock"></i>
                     <input type="password" placeholder="Senha" required>
                 </div>
-                 <div class="campo">
+                <div class="campo">
                     <i class="fa-solid fa-lock"></i>
                     <input type="password" placeholder="Confirmar senha" required>
-                 </div>
+                </div>
 
-                  <button type="submit">Cadastrar</button>
+                <button type="submit">Cadastrar</button>
             </form>
-             <p>Já tem uma conta? <a href="login.html">Entrar</a></p>
+            <p>Já tem uma conta? <a href="login.html">Entrar</a></p>
         </section>
     </main>
 
-      
-        
+
+<footer class="rodape">
+
+    <div class="rodape-conteudo">
+
+        <div class="rodape-marca">
+            <a href="../index.html" class="logo-rodape">
+                <i class="fa-solid fa-book-open"></i>
+                Estudaê
+            </a>
+
+            <p>
+                Sua papelaria online, feita para
+                acompanhar suas ideias e seus estudos.
+            </p>
+        </div>
+
+        <div class="rodape-links">
+            <h3>Navegação</h3>
+            <a href="../index.html">Home</a>
+            <a href="cadastro.html">Cadastro</a>
+            <a href="login.html">Login</a>
+            <a href="carrinho.html">Carrinho</a>
+        </div>
+
+        <div class="rodape-contato">
+            <h3>Contato</h3>
+            <p>
+                <i class="fa-regular fa-envelope"></i>
+                contato@estudae.com
+            </p>
+            <p>
+                <i class="fa-brands fa-instagram"></i>
+                @estudae
+            </p>
+        </div>
+
+    </div>
+
+    <div class="rodape-final">
+        <p>© 2026 Estudaê. Todos os direitos reservados.</p>
+    </div>
+
+</footer>
+
 </body>
+
 </html>
