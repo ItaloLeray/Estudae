@@ -24,7 +24,10 @@ function listarProdutosAdmin() {
             <td></td>
             <td></td>
             <td>${formatarPreco(produto.preco)}</td>
-            <td><button class="botao-editar" data-id="${produto.id}">Editar</button></td>
+            <td>
+                <button class="botao-editar" data-id="${produto.id}">Editar</button>
+                <button class="botao-excluir" data-id="${produto.id}">Excluir</button>
+            </td>
         `;
 
         linha.children[1].textContent = produto.nome;
@@ -35,6 +38,12 @@ function listarProdutosAdmin() {
     document.querySelectorAll(".botao-editar").forEach(botao => {
         botao.addEventListener("click", function () {
             editarProduto(Number(this.dataset.id));
+        });
+    });
+
+    document.querySelectorAll(".botao-excluir").forEach(botao => {
+        botao.addEventListener("click", function () {
+            excluirProduto(Number(this.dataset.id));
         });
     });
 }
@@ -76,6 +85,23 @@ function editarProduto(id) {
     botaoCancelar.hidden = false;
 
     window.scrollTo(0, 0);
+}
+
+function excluirProduto(id) {
+    const confirmar = confirm("Tem certeza que deseja excluir este produto?");
+
+    if (!confirmar) return;
+
+    const produtos = obterProdutosAdm().filter(produto => produto.id !== id);
+
+    salvarProdutosAdm(produtos);
+
+    if (Number(document.querySelector("#produto-id").value) === id) {
+        limparFormulario();
+    }
+
+    listarProdutosAdmin();
+    alert("Produto excluído!");
 }
 
 function limparFormulario() {
