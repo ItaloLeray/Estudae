@@ -6,6 +6,7 @@ if (formularioCadastro) {
 
         const nome = document.querySelector("#nome").value.trim();
         const email = document.querySelector("#email").value.trim().toLowerCase();
+        const senha = document.querySelector("#senha").value;
         const mensagem = document.querySelector("#mensagem-cadastro");
         const usuarios = obterUsuarios();
 
@@ -21,7 +22,8 @@ if (formularioCadastro) {
         usuarios.push({
             id: Date.now(),
             nome: nome,
-            email: email
+            email: email,
+            senha: senha
         });
 
         salvarUsuarios(usuarios);
@@ -56,7 +58,7 @@ if (formularioLogin) {
             return item.email === email;
         });
 
-        if (!usuario || senha !== "teste123") {
+        if (!usuario || usuario.senha !== senha) {
             mensagem.textContent = "E-mail não cadastrado ou senha incorreta.";
             return;
         }
