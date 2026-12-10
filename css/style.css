@@ -66,13 +66,15 @@ body {
     align-items: center;
     gap: 8px;
     color: #1f5c3f;
-    font-size: 19px;
     text-decoration: none;
     transition: 0.3s;
 }
 
-.topo-icones a:hover {
-    color: #A8D5B5;
+.topo-icones img {
+    display: block;
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
 }
 
 .icone-carrinho span {
