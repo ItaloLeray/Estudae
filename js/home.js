@@ -47,3 +47,18 @@ produtos.forEach(function(produto) {
     card.appendChild(informacoes);
     listaProdutos.appendChild(card);
 });
+
+const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
+
+if (usuarioLogado) {
+    const sair = document.createElement("a");
+    sair.href = "#";
+    sair.textContent = "Sair";
+    sair.addEventListener("click", function(evento) {
+        evento.preventDefault();
+        localStorage.removeItem("usuarioLogado");
+        window.location.reload();
+    });
+
+    document.querySelector(".menu").appendChild(sair);
+}
