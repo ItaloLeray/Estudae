@@ -129,7 +129,7 @@
     <script>
         const listaProdutosHome = document.querySelector("#lista-produtos-home");
 
-        obterProdutos().forEach(produto => {
+        obterProdutos().filter(produto => produto.id >= 1 && produto.id <= 4).forEach(produto => {
             const paginas = [
                 "pages/produto-caderno.html",
                 "pages/produto-marca-texto.html",
