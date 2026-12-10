@@ -23,7 +23,14 @@ if (produto) {
             return;
         }
 
-        adicionarAoCarrinho(produto, quantidade);
+        const produtoCarrinho = {
+            id: produto.id,
+            nome: produto.nome,
+            preco: produto.preco,
+            imagem: "../" + produto.imagem
+        };
+
+        adicionarAoCarrinho(produtoCarrinho, quantidade);
         alert("Produto adicionado ao carrinho!");
     });
 } else {
