@@ -88,10 +88,6 @@ function editarProduto(id) {
 }
 
 function excluirProduto(id) {
-    const confirmar = confirm("Tem certeza que deseja excluir este produto?");
-
-    if (!confirmar) return;
-
     const produtos = obterProdutosAdm().filter(produto => produto.id !== id);
 
     salvarProdutosAdm(produtos);
@@ -101,7 +97,6 @@ function excluirProduto(id) {
     }
 
     listarProdutosAdmin();
-    alert("Produto excluído!");
 }
 
 function limparFormulario() {
