@@ -31,22 +31,6 @@ body {
     text-decoration: none;
 }
 
-.topo-icones {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-size: 20px;
-}
-
-.topo-icones a {
-    color: #1f5c3f;
-    text-decoration: none;
-}
-
-.topo-icones a:hover {
-    color: #17482f;
-}
-
 /* ÁREA DO LOGIN */
 
 main {
