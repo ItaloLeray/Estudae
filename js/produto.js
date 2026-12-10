@@ -4,7 +4,7 @@ const idProduto = paginaProduto
     ? Number(paginaProduto.dataset.produtoId)
     : Number(parametros.get("id"));
 
-const produto = obterProdutos().find(item => item.id === idProduto);
+const produto = obterTodosProdutos().find(item => item.id === idProduto);
 
 if (produto) {
     document.title = produto.nome + " | Estudaê";
@@ -14,9 +14,11 @@ if (produto) {
     document.querySelector("#produto-descricao").textContent = produto.descricao;
 
     const imagemProduto = document.querySelector("#produto-imagem");
-    imagemProduto.src = produto.imagem.startsWith("http")
+    imagemProduto.src = produto.imagem.startsWith("http") || produto.imagem.startsWith("data:")
         ? produto.imagem
-        : "../" + produto.imagem;
+        : produto.imagem.startsWith("../")
+            ? produto.imagem
+            : "../" + produto.imagem;
     imagemProduto.alt = produto.nome;
 
     document.querySelector("#adicionar-carrinho").addEventListener("click", function () {
@@ -27,14 +29,11 @@ if (produto) {
             return;
         }
 
-        const produtoCarrinho = {
+        adicionarAoCarrinho({
             ...produto,
-            imagem: produto.imagem.startsWith("http")
-                ? produto.imagem
-                : "../" + produto.imagem
-        };
+            imagem: imagemProduto.src
+        }, quantidade);
 
-        adicionarAoCarrinho(produtoCarrinho, quantidade);
         alert("Produto adicionado ao carrinho!");
     });
 } else {
