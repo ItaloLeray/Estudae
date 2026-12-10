@@ -8,14 +8,58 @@
 
 body {
     min-height: 100vh;
+    background: #9aafa1;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    background-color: white;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #1f5c3f;
+    text-decoration: none;
+}
+
+.topo-icones {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 20px;
+}
+
+.topo-icones a {
+    color: #1f5c3f;
+    text-decoration: none;
+}
+
+.topo-icones a:hover {
+    color: #17482f;
+}
+
+/* ÁREA DO LOGIN */
+
+main {
+    min-height: calc(100vh - 60px);
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #f4f7f4;
+    padding: 40px 16px;
 }
 
 .container {
     width: 420px;
+    max-width: 100%;
     background: #ffffff;
     padding: 40px;
     border-radius: 20px;
@@ -136,7 +180,13 @@ form h1 {
     text-decoration: underline;
 }
 
+/* RESPONSIVIDADE */
+
 @media (max-width: 480px) {
+    .cabecalho {
+        padding: 16px 20px;
+    }
+
     .container {
         width: 90%;
         padding: 30px 22px;
