@@ -51,6 +51,10 @@ produtos.forEach(function(produto) {
 const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
 
 if (usuarioLogado) {
+    const saudacao = document.createElement("p");
+    saudacao.textContent = "Olá, " + usuarioLogado.nome + "!";
+    document.querySelector(".apresentacao").appendChild(saudacao);
+
     const sair = document.createElement("a");
     sair.href = "#";
     sair.textContent = "Sair";
