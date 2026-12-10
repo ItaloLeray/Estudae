@@ -112,3 +112,44 @@ body {
         padding: 12px;
     }
 }
+
+#form-produto {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#form-produto input,
+#form-produto textarea {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #999;
+    border-radius: 3px;
+    font: inherit;
+}
+
+#form-produto textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+#form-produto button {
+    width: fit-content;
+    padding: 9px 14px;
+    border: 1px solid #26734d;
+    border-radius: 3px;
+    background: #26734d;
+    color: white;
+    cursor: pointer;
+}
+
+#previa-imagem {
+    width: 120px;
+    max-height: 120px;
+    object-fit: contain;
+}
+
+#lista-produtos-admin img {
+    display: block;
+    object-fit: contain;
+}
