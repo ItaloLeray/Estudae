@@ -55,14 +55,4 @@ if (usuarioLogado) {
     saudacao.textContent = "Olá, " + usuarioLogado.nome + "!";
     document.querySelector(".apresentacao").appendChild(saudacao);
 
-    const sair = document.createElement("a");
-    sair.href = "#";
-    sair.textContent = "Sair";
-    sair.addEventListener("click", function(evento) {
-        evento.preventDefault();
-        localStorage.removeItem("usuarioLogado");
-        window.location.reload();
-    });
-
-    document.querySelector(".menu").appendChild(sair);
 }
