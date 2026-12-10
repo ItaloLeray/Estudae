@@ -8,7 +8,9 @@ function salvarCarrinho(carrinho) {
 
 function adicionarAoCarrinho(produto, quantidade) {
     const carrinho = obterCarrinho();
-    const itemExistente = carrinho.find(item => item.id === produto.id);
+    const itemExistente = carrinho.find(function(item) {
+        return item.id === produto.id;
+    });
 
     if (itemExistente) {
         itemExistente.quantidade += quantidade;
@@ -26,14 +28,11 @@ function adicionarAoCarrinho(produto, quantidade) {
 }
 
 function formatarPreco(valor) {
-    return Number(valor).toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
+    return "R$ " + Number(valor).toFixed(2).replace(".", ",");
 }
 
 function obterProdutos() {
-    const produtos = [
+    return [
         {
             id: 1,
             nome: "Caderno Universitário",
@@ -67,25 +66,6 @@ function obterProdutos() {
             descricao: "Um kit de papelaria para acompanhar sua rotina de estudos e ajudar a manter tudo em ordem."
         }
     ];
-
-    salvarProdutos(produtos);
-    return produtos;
-}
-
-function salvarProdutos(produtos) {
-    localStorage.setItem("produtos", JSON.stringify(produtos));
-}
-
-function obterProdutosAdm() {
-    return JSON.parse(localStorage.getItem("produtos-adm")) || [];
-}
-
-function salvarProdutosAdm(produtos) {
-    localStorage.setItem("produtos-adm", JSON.stringify(produtos));
-}
-
-function obterTodosProdutos() {
-    return obterProdutos().concat(obterProdutosAdm());
 }
 
 function obterUsuarios() {
