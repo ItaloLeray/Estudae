@@ -67,7 +67,6 @@ if (!usuarioLogado || usuarioLogado.tipo !== "admin") {
         document.querySelector("#usuario-id").value = usuario.id;
         document.querySelector("#usuario-nome").value = usuario.nome;
         document.querySelector("#usuario-email").value = usuario.email;
-        document.querySelector("#usuario-senha").value = "";
 
         areaEdicaoUsuario.hidden = false;
     }
@@ -105,7 +104,6 @@ if (!usuarioLogado || usuarioLogado.tipo !== "admin") {
         const id = Number(document.querySelector("#usuario-id").value);
         const nome = document.querySelector("#usuario-nome").value.trim();
         const email = document.querySelector("#usuario-email").value.trim().toLowerCase();
-        const senha = document.querySelector("#usuario-senha").value;
 
         const usuarios = obterUsuarios();
         const usuario = usuarios.find(function(item) {
@@ -128,9 +126,6 @@ if (!usuarioLogado || usuarioLogado.tipo !== "admin") {
         usuario.nome = nome;
         usuario.email = email;
 
-        if (senha !== "") {
-            usuario.senha = senha;
-        }
 
         salvarUsuarios(usuarios);
 
