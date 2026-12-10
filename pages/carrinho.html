@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho | Estudaê</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/carrinho.css">
+</head>
+
+<body>
+    <header class="cabecalho">
+        <a href="../index.html" class="logo">
+            <i class="fa-solid fa-book-open"></i>
+            Estudaê
+        </a>
+
+        <nav class="menu">
+            <a href="../index.html">Home</a>
+            <a href="cadastro.html">Cadastro</a>
+            <a href="login.html">Login</a>
+        </nav>
+
+        <div class="topo-icones">
+            <a href="login.html" class="icone-conta" title="Minha conta">
+                <i class="fa-regular fa-user"></i>
+            </a>
+            <a href="carrinho.html" class="icone-carrinho" title="Carrinho">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Carrinho</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="pagina-carrinho">
+        <h1>Meu carrinho</h1>
+
+        <section class="lista-carrinho" id="lista-carrinho"></section>
+
+        <section class="resumo-carrinho" id="resumo-carrinho">
+            <div class="resumo-total">
+                <span>Total</span>
+                <span id="valor-total">R$ 0,00</span>
+            </div>
+            <button class="botao-limpar" id="limpar-carrinho">Limpar carrinho</button>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+            <div class="rodape-marca">
+                <a href="../index.html" class="logo-rodape">
+                    <i class="fa-solid fa-book-open"></i>
+                    Estudaê
+                </a>
+                <p>Sua papelaria online, feita para acompanhar suas ideias e seus estudos.</p>
+            </div>
+
+            <div class="rodape-links">
+                <h3>Navegação</h3>
+                <a href="../index.html">Home</a>
+                <a href="cadastro.html">Cadastro</a>
+                <a href="login.html">Login</a>
+                <a href="carrinho.html">Carrinho</a>
+            </div>
+
+            <div class="rodape-contato">
+                <h3>Contato</h3>
+                <p><i class="fa-regular fa-envelope"></i> contato@estudae.com</p>
+                <p><i class="fa-brands fa-instagram"></i> @estudae</p>
+            </div>
+        </div>
+
+        <div class="rodape-final">
+            <p>© 2026 Estudaê. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/carrinho.js"></script>
+</body>
+
+</html>
