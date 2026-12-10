@@ -1,39 +1,29 @@
-const paginaProduto = document.querySelector("[data-produto-id]");
-const parametros = new URLSearchParams(window.location.search);
-const idProduto = paginaProduto
-    ? Number(paginaProduto.dataset.produtoId)
-    : Number(parametros.get("id"));
-
-const produto = obterTodosProdutos().find(item => item.id === idProduto);
+const paginaProduto = document.querySelector(".pagina-produto");
+const idProduto = Number(paginaProduto.getAttribute("data-produto-id"));
+const produtos = obterProdutos();
+const produto = produtos.find(function(item) {
+    return item.id === idProduto;
+});
 
 if (produto) {
-    document.title = produto.nome + " | Estudaê";
     document.querySelector("#produto-categoria").textContent = produto.categoria;
     document.querySelector("#produto-nome").textContent = produto.nome;
     document.querySelector("#produto-preco").textContent = formatarPreco(produto.preco);
     document.querySelector("#produto-descricao").textContent = produto.descricao;
 
-    const imagemProduto = document.querySelector("#produto-imagem");
-    imagemProduto.src = produto.imagem.startsWith("http") || produto.imagem.startsWith("data:")
-        ? produto.imagem
-        : produto.imagem.startsWith("../")
-            ? produto.imagem
-            : "../" + produto.imagem;
-    imagemProduto.alt = produto.nome;
+    const imagem = document.querySelector("#produto-imagem");
+    imagem.src = "../" + produto.imagem;
+    imagem.alt = produto.nome;
 
-    document.querySelector("#adicionar-carrinho").addEventListener("click", function () {
+    document.querySelector("#adicionar-carrinho").addEventListener("click", function() {
         const quantidade = Number(document.querySelector("#quantidade").value);
 
-        if (quantidade < 1 || !Number.isInteger(quantidade)) {
+        if (quantidade < 1 || quantidade % 1 !== 0) {
             alert("Escolha uma quantidade válida.");
             return;
         }
 
-        adicionarAoCarrinho({
-            ...produto,
-            imagem: imagemProduto.src
-        }, quantidade);
-
+        adicionarAoCarrinho(produto, quantidade);
         alert("Produto adicionado ao carrinho!");
     });
 } else {
