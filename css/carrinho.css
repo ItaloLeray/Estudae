@@ -144,3 +144,14 @@
         font-size: 18px;
     }
 }
+.resumo-total + .resumo-total {
+    margin-top: 10px;
+}
+
+.lista-carrinho > p {
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 12px;
+    color: #68786D;
+    text-align: center;
+}
