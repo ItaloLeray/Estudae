@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -24,6 +23,7 @@
             <a href="index.html">Home</a>
             <a href="pages/cadastro.html">Cadastro</a>
             <a href="pages/login.html">Login</a>
+            <a href="pages/admin.html">ADM</a>
         </nav>
 
         <div class="topo-icones">
@@ -97,6 +97,7 @@
                 <a href="pages/cadastro.html">Cadastro</a>
                 <a href="pages/login.html">Login</a>
                 <a href="pages/carrinho.html">Carrinho</a>
+                <a href="pages/admin.html">ADM</a>
 
             </div>
 
@@ -136,9 +137,7 @@
                 "pages/produto-lapis.html"
             ];
 
-            const linkProduto = produto.id <= 4
-                ? paginas[produto.id - 1]
-                : "pages/produto-detalhe.html?id=" + produto.id;
+            const linkProduto = paginas[produto.id - 1];
 
             const card = document.createElement("article");
             card.className = "produto";
