@@ -55,6 +55,7 @@
         </section>
 
         <section class="secao-produtos" id="produtos">
+
             <div class="titulo-secao">
                 <div>
                     <span class="subtitulo">NOSSA SELEÇÃO</span>
@@ -62,7 +63,63 @@
                 </div>
                 <a href="#produtos" class="ver-todos">Ver todos <i class="fa-solid fa-arrow-right"></i></a>
             </div>
-            <div class="lista-produtos" id="lista-produtos-home"></div>
+
+            <div class="lista-produtos">
+
+                <article class="produto">
+                    <div class="produto-imagem">
+                        <img src="imagens/produtos/caderno.JPG" alt="Caderno Universitário">
+                    </div>
+
+                    <div class="produto-informacoes">
+                        <span class="categoria">Cadernos</span>
+                        <h3>Caderno Universitário</h3>
+                        <p class="preco">R$ 24,90</p>
+                        <a href="pages/produto-caderno.html" class="botao-produto">Ver produto</a>
+                    </div>
+                </article>
+
+                <article class="produto">
+                    <div class="produto-imagem">
+                        <img src="imagens/produtos/marca.JPG" alt="Marca-texto Pastel">
+                    </div>
+
+                    <div class="produto-informacoes">
+                        <span class="categoria">Marca-textos</span>
+                        <h3>Marca-texto Pastel</h3>
+                        <p class="preco">R$ 12,90</p>
+                        <a href="pages/produto-marca-texto.html" class="botao-produto">Ver produto</a>
+                    </div>
+                </article>
+
+                <article class="produto">
+                    <div class="produto-imagem">
+                        <img src="imagens/produtos/canetas.JPG" alt="Kit de Canetas">
+                    </div>
+
+                    <div class="produto-informacoes">
+                        <span class="categoria">Canetas</span>
+                        <h3>Kit de Canetas</h3>
+                        <p class="preco">R$ 19,90</p>
+                        <a href="pages/produto-canetas.html" class="botao-produto">Ver produto</a>
+                    </div>
+                </article>
+
+                <article class="produto">
+                    <div class="produto-imagem">
+                        <img src="imagens/produtos/lapis.JPG" alt="Kit de Papelaria">
+                    </div>
+
+                    <div class="produto-informacoes">
+                        <span class="categoria">Papelaria</span>
+                        <h3>Kit de Papelaria</h3>
+                        <p class="preco">R$ 34,90</p>
+                        <a href="pages/produto-lapis.html" class="botao-produto">Ver produto</a>
+                    </div>
+                </article>
+
+            </div>
+
         </section>
 
     </main>
@@ -120,55 +177,6 @@
 
     </footer>
 
-    <script src="js/storage.js"></script>
-    <script>
-        const listaProdutosHome = document.querySelector("#lista-produtos-home");
-
-        obterProdutos().filter(produto => produto.id >= 1 && produto.id <= 4).forEach(produto => {
-            const paginas = [
-                "pages/produto-caderno.html",
-                "pages/produto-marca-texto.html",
-                "pages/produto-canetas.html",
-                "pages/produto-lapis.html"
-            ];
-
-            const linkProduto = paginas[produto.id - 1];
-
-            const card = document.createElement("article");
-            card.className = "produto";
-
-            const areaImagem = document.createElement("div");
-            areaImagem.className = "produto-imagem";
-
-            const foto = document.createElement("img");
-            foto.src = produto.imagem;
-            foto.alt = produto.nome;
-            areaImagem.appendChild(foto);
-
-            const informacoes = document.createElement("div");
-            informacoes.className = "produto-informacoes";
-
-            const categoria = document.createElement("span");
-            categoria.className = "categoria";
-            categoria.textContent = produto.categoria;
-
-            const nome = document.createElement("h3");
-            nome.textContent = produto.nome;
-
-            const preco = document.createElement("p");
-            preco.className = "preco";
-            preco.textContent = formatarPreco(produto.preco);
-
-            const link = document.createElement("a");
-            link.href = linkProduto;
-            link.className = "botao-produto";
-            link.textContent = "Ver produto";
-
-            informacoes.append(categoria, nome, preco, link);
-            card.append(areaImagem, informacoes);
-            listaProdutosHome.appendChild(card);
-        });
-    </script>
 </body>
 
 </html>
